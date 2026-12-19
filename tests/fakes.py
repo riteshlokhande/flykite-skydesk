@@ -56,7 +56,10 @@ class FakeProviders:
             self.fail_next[key] -= 1
             raise core.RateLimited(5)
         if core.FOLLOWUP_RULES[:30] in system:
-            return {'text': 'How much bereavement leave can I take if I am still on probation?', 'finish': 'stop'}
+            latest = user.split('LATEST MESSAGE:')[-1].lower()
+            if 'probation' in latest:           # the stand-in model treats a message about probation as a follow-up
+                return {'text': json.dumps({'follow_up': True, 'question': 'How much bereavement leave can I take if I am still on probation?'}), 'finish': 'stop'}
+            return {'text': json.dumps({'follow_up': False, 'question': latest.strip()}), 'finish': 'stop'}
         if core.RADAR_RULES[:30] in system:
             if 'planned leave' in user.split('\n')[0].lower():
                 return {'text': json.dumps({'conflicts': [{'topic': 'Planned leave notice', 'section_a': 'Section 3.7', 'quote_a': 'at least 48 hours before planned leave',

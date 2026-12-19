@@ -34,6 +34,20 @@ def test_follow_up_is_rewritten_and_checks_find_unknown_figure_and_section(eng):
     assert len(r['warnings']) == 2 and '99' in r['warnings'][0] and '4' in r['warnings'][1]
 
 
+def test_complete_question_is_not_rewritten_from_the_conversation(eng):
+    e = eng[0]
+    first = e.ask('How much bereavement leave can I take?', options=NO_RADAR)
+    message = 'As a permanent employee what retinal benefits am I entitled with?'
+    r = e.ask(message, history=[('Employee', 'x'), ('Assistant', first['answer'])], options=NO_RADAR)
+    assert r['standalone'] == message
+
+
+def test_unreadable_answer_of_the_rewrite_model_keeps_the_message_as_typed(eng):
+    e = eng[0]
+    e.grid.ask = lambda *a, **k: {'text': 'not json'}
+    assert e.standalone_question([('Employee', 'x')], 'And what if I am still on probation?') == 'And what if I am still on probation?'
+
+
 def test_cache_reuses_repeat_and_condition_words_block_a_match(eng):
     e = eng[0]
     e.ask('How much bereavement leave can I take?', options=NO_RADAR)
