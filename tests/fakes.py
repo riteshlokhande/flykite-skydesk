@@ -1,5 +1,5 @@
 """Stand-in embedder and models with invented handbook text, for tests and layout checks. No real handbook data, no API calls."""
-import json, os, re, time
+import json, os, re, time, zlib
 from pathlib import Path
 import numpy as np
 import skydesk_core as core
@@ -22,7 +22,7 @@ class FakeEmbedder:
         for t in texts:
             v = np.zeros(128)
             for w in re.findall(r'[a-z]+', t.lower()):
-                v[hash(w) % 128] += 1
+                v[zlib.crc32(w.encode()) % 128] += 1
             out.append(v / (np.linalg.norm(v) or 1))
         return np.array(out)
 
