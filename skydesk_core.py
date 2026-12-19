@@ -362,9 +362,11 @@ class ModelGrid:
 
 
 # ---------------------------------------------------------------- assistant features (Section 7)
-FOLLOWUP_RULES = """Rewrite the employee's latest message as one complete question that can be understood without the conversation.
-Keep the details from earlier messages that matter (leave type, status such as probation, topic). If the latest message is already complete, repeat it unchanged.
-Reply with the question only."""
+FOLLOWUP_RULES = """Decide whether the employee's latest message continues the conversation or starts a new question.
+A follow-up depends on the earlier messages: it points back to them or adds a detail (such as a situation like probation) to the same topic. A new question has its own subject and can be understood without the conversation, even when it is about HR in general.
+Reply only with JSON: {"follow_up": true or false, "question": "..."}.
+If follow_up is true, "question" is the latest message written as one complete question that keeps the details from earlier messages that matter (leave type, status such as probation, topic).
+If follow_up is false, "question" is the latest message exactly as written. Never replace a word of a new question with a topic from the conversation."""
 
 RADAR_RULES = """You compare handbook sections for conflicts. A conflict is the same rule (for example a notice period or a time limit) stated with different values in different sections.
 Reply only with JSON: {"conflicts": [{"topic": "...", "section_a": "3.7", "quote_a": "short phrase copied word for word", "section_b": "7", "quote_b": "short phrase copied word for word"}]}.
@@ -541,11 +543,18 @@ class SkyDesk:
 
     # -- follow-up questions (7.2)
     def standalone_question(self, history, message, prefer=None):
+        """A follow-up is rewritten as a complete question; a new question stays as typed."""
         if not history:
             return message
         recent = '\n'.join(f'{who}: {text}' for who, text in history[-6:])
-        r = self.grid.ask(FOLLOWUP_RULES, f'CONVERSATION:\n{recent}\n\nLATEST MESSAGE: {message}', temperature=0.0, max_tokens=150, prefer=prefer, kind='rewrite')
-        return r['text'].strip().split('\n')[-1] or message
+        r = self.grid.ask(FOLLOWUP_RULES, f'CONVERSATION:\n{recent}\n\nLATEST MESSAGE: {message}', temperature=0.0, max_tokens=200,
+                          json_mode=True, prefer=prefer, kind='rewrite')
+        try:
+            verdict = json.loads(r['text'])
+        except (json.JSONDecodeError, TypeError):
+            return message
+        question = str(verdict.get('question', '')).strip() if isinstance(verdict, dict) else ''
+        return question if verdict.get('follow_up') is True and question else message
 
     # -- conflict radar (7.4)
     def conflict_radar(self, question, chunks, prefer=None):
