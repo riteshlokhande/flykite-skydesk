@@ -2,6 +2,9 @@
 
 Versions follow semantic versioning. Each release is a Git tag `vX.Y.Z` made from `main` after the CI pipeline passes.
 
+## 1.0.1
+- Fix: an earlier answer is reused only when the new question fetches the same handbook sections, so a question on a different topic no longer receives an earlier answer.
+
 ## 1.0.0
 - First release: tested with the seven models, evaluation gate passed (eval/latest.json), data manifest in data/MANIFEST.json.
 

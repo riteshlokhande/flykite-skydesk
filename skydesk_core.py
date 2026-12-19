@@ -476,9 +476,22 @@ def app_info(root=None):
 
 
 class SemanticCache:
-    """Reuses an answer when a new question means the same thing. Questions with different conditions never match."""
+    """Reuses an answer when a new question means the same thing. Questions with different conditions never match, and a match is
+    accepted only when the new question fetches (nearly) the same handbook sections as the earlier one."""
+    MIN_SECTION_OVERLAP = 0.6
+
     def __init__(self, handbook, threshold=0.87):
         self.hb, self.threshold, self.items = handbook, threshold, []
+
+    def same_sections(self, question, result):
+        """True when the handbook sections fetched for the question agree with those of the stored answer."""
+        old = set(str(s) for s in result.get('fetched', []))
+        if not old:
+            return True
+        new = self.hb.fetched_ids(self.hb.search(question))
+        if not new or new[0] not in old:
+            return False
+        return len(old & set(new)) / len(old | set(new)) >= self.MIN_SECTION_OVERLAP
 
     def lookup(self, question):
         v = self.hb.embed(question)
@@ -496,7 +509,9 @@ class SemanticCache:
             s = float(it['vec'] @ v)
             if s > best_sim:
                 best, best_sim = it, s
-        return (best['result'], best_sim) if best and best_sim >= self.threshold else (None, best_sim)
+        if best and best_sim >= self.threshold and self.same_sections(question, best['result']):
+            return best['result'], best_sim
+        return None, best_sim
 
     def store(self, question, result):
         self.items.append({'norm': clean_text(question), 'vec': self.hb.embed(question), 'conds': conditions_of(question), 'result': result})
