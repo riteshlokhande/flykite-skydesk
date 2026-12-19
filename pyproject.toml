@@ -1,0 +1,11 @@
+[tool.ruff]
+line-length = 260
+exclude = [".git", "__pycache__", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E701", "E702", "E731", "E741", "E401", "E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

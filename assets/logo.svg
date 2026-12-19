@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 128" role="img" aria-label="FlyKite SkyDesk, HR policy assistant">
+  <g>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B2A4A"/><stop offset="1" stop-color="#2A8AD0"/></linearGradient></defs>
+  <rect width="128" height="128" rx="30" fill="url(#sky)"/>
+  <ellipse cx="96" cy="112" rx="26" ry="9" fill="#ffffff" opacity="0.18"/>
+  <ellipse cx="34" cy="116" rx="30" ry="9" fill="#ffffff" opacity="0.14"/>
+    <g transform="translate(50 4) rotate(35 32 32) scale(0.78)">
+  <g id="plane">
+    <path d="M50 4 C55 12 56 30 56 44 L56 70 C56 78 54 84 50 92 C46 84 44 78 44 70 L44 44 C44 30 45 12 50 4 Z" fill="#FF8A2A"/>
+    <path d="M44 38 L4 68 L4 77 L44 62 Z" fill="#FFB347"/><path d="M56 38 L96 68 L96 77 L56 62 Z" fill="#E8590C"/>
+    <path d="M45 80 L29 91 L29 96 L46 90 Z" fill="#FFB347"/><path d="M55 80 L71 91 L71 96 L54 90 Z" fill="#E8590C"/>
+    <path d="M50 4 V92" stroke="#ffffff" stroke-width="1.6" opacity="0.7"/><path d="M4 70 L96 70" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
+    <ellipse cx="50" cy="22" rx="3.2" ry="6" fill="#ffffff" opacity="0.9"/>
+  </g>
+  </g>
+  <rect x="10" y="64" width="50" height="35" rx="13" fill="#ffffff"/>
+  <path d="M22 96 L18 113 L38 97 Z" fill="#ffffff"/>
+  <circle cx="25" cy="81" r="4.2" fill="#0B2A4A"/><circle cx="36" cy="81" r="4.2" fill="#2A8AD0"/><circle cx="47" cy="81" r="4.2" fill="#FF7A1A"/>
+</g>
+  <text x="146" y="62" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="46" font-weight="700" fill="#0B2A4A">Fly<tspan fill="#FF7A1A">Kite</tspan></text>
+  <text x="146" y="104" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" fill="#2A8AD0">SkyDesk</text>
+</svg>

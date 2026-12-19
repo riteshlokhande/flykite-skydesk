@@ -1,0 +1,30 @@
+{
+  "files": {
+    "config.json": {
+      "sha256": "b19d27ac36824a11f69cde198c2954f052442b67e094eb332b77ddb5f552c6be",
+      "bytes": 3450
+    },
+    "sections.json": {
+      "sha256": "6b72ede1b1f8b6a14c4f5055929b2894ff1ec02cefce9b023cdc0aae7a41f8f7",
+      "bytes": 17552
+    },
+    "chunks.json": {
+      "sha256": "26736748b55a24bd2fe1e5673bc55eb4d8f6051123be52ef0a1f2f2521d0ef98",
+      "bytes": 17979
+    },
+    "vectors.npy": {
+      "sha256": "b226d4d8e95943de506d0ed8a2fdf9025f770c70d81baffd089479113acefece",
+      "bytes": 127104
+    }
+  },
+  "sections": 31,
+  "chunks": 31,
+  "vector_rows": 31,
+  "vector_dim": 1024,
+  "combination": "C9",
+  "embedding_model": "thenlper/gte-large",
+  "temperature": 0.3,
+  "data_id": "7ebc4c15279a",
+  "created": "2026-12-19 10:52 UTC",
+  "app_version": "0.9.0"
+}

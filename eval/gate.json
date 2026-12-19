@@ -1,0 +1,9 @@
+{
+  "min_questions": 40,
+  "min_answered_rate": 0.98,
+  "min_retrieval_parity": 1.0,
+  "max_unfetched_citation_rate": 0.06,
+  "max_flagged_number_rate": 0.06,
+  "max_median_seconds": 15,
+  "max_regression": {"unfetched_citation_rate": 0.03, "flagged_number_rate": 0.03, "median_seconds_ratio": 1.5}
+}
