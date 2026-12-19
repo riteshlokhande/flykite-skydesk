@@ -45,6 +45,16 @@ def test_cache_reuses_repeat_and_condition_words_block_a_match(eng):
     assert fresh.lookup('How much bereavement leave can I take?')[0] is not None
 
 
+def test_cache_needs_the_same_handbook_sections(eng):
+    e = eng[0]
+    cache = core.SemanticCache(e.hb, 0.0)
+    cache.store('How much bereavement leave can I take?', {'answer': 'x', 'fetched': ['3.1', '3.2', '3.7']})
+    assert cache.lookup('How much bereavement leave can I take?')[0] is not None
+    other = core.SemanticCache(e.hb, 0.0)
+    other.store('How much bereavement leave can I take?', {'answer': 'x', 'fetched': ['10', '1.3']})
+    assert other.lookup('How much bereavement leave can I take?')[0] is None
+
+
 def test_conflict_radar_keeps_verified_and_drops_invented_quotes(eng):
     e = eng[0]
     r = e.ask('What is the notice for planned leave?')
