@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Planes over clouds">
+  <defs><linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B2A4A"/><stop offset="1" stop-color="#2A8AD0"/></linearGradient></defs>
+  <rect width="900" height="220" fill="url(#h)"/>
+  <g fill="#ffffff" opacity="0.16"><ellipse cx="120" cy="200" rx="150" ry="34"/><ellipse cx="380" cy="214" rx="190" ry="36"/><ellipse cx="760" cy="204" rx="170" ry="34"/></g>
+  <path d="M560 190 C640 150 660 130 700 96" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" opacity="0.5"/>
+  <g transform="translate(690 14) rotate(35 32 32) scale(0.9)"><g id="plane">
+    <path d="M50 4 C55 12 56 30 56 44 L56 70 C56 78 54 84 50 92 C46 84 44 78 44 70 L44 44 C44 30 45 12 50 4 Z" fill="#FF8A2A"/>
+    <path d="M44 38 L4 68 L4 77 L44 62 Z" fill="#FFB347"/><path d="M56 38 L96 68 L96 77 L56 62 Z" fill="#E8590C"/>
+    <path d="M45 80 L29 91 L29 96 L46 90 Z" fill="#FFB347"/><path d="M55 80 L71 91 L71 96 L54 90 Z" fill="#E8590C"/>
+    <path d="M50 4 V92" stroke="#ffffff" stroke-width="1.6" opacity="0.7"/><path d="M4 70 L96 70" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
+    <ellipse cx="50" cy="22" rx="3.2" ry="6" fill="#ffffff" opacity="0.9"/>
+  </g></g>
+  <g transform="translate(590 70) rotate(35 32 32) scale(0.42)" opacity="0.9"><g >
+    <path d="M50 4 C55 12 56 30 56 44 L56 70 C56 78 54 84 50 92 C46 84 44 78 44 70 L44 44 C44 30 45 12 50 4 Z" fill="#FF8A2A"/>
+    <path d="M44 38 L4 68 L4 77 L44 62 Z" fill="#FFB347"/><path d="M56 38 L96 68 L96 77 L56 62 Z" fill="#E8590C"/>
+    <path d="M45 80 L29 91 L29 96 L46 90 Z" fill="#FFB347"/><path d="M55 80 L71 91 L71 96 L54 90 Z" fill="#E8590C"/>
+    <path d="M50 4 V92" stroke="#ffffff" stroke-width="1.6" opacity="0.7"/><path d="M4 70 L96 70" stroke="#ffffff" stroke-width="1.2" opacity="0.45"/>
+    <ellipse cx="50" cy="22" rx="3.2" ry="6" fill="#ffffff" opacity="0.9"/>
+  </g></g>
+  <g fill="#ffffff" opacity="0.5"><circle cx="520" cy="40" r="2"/><circle cx="840" cy="130" r="2"/><circle cx="470" cy="150" r="1.6"/></g>
+</svg>

@@ -1,0 +1,9 @@
+.streamlit/secrets.toml
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.db
+skydesk_usage.json
+eval/latest.json.tmp
