@@ -1,7 +1,7 @@
 # Tools for the CI pipeline and local testing. No torch or model downloads: the tests use stand-in models.
 numpy
 pandas
-streamlit>=1.45
+streamlit>=1.69.0
 pytest
 ruff
 pyyaml
